@@ -1,0 +1,16 @@
+/*
+ * timer.h
+ *
+ *  Created on: Oct 24, 2026
+ *      Author: jynng
+ */
+
+#ifndef INC_TIMER_H_
+#define INC_TIMER_H_
+
+void setTimer(int index, int duration_ms);
+void timerRun();
+int isTimerExpired(int index);
+void setTimerTick(int psc, int arr);
+
+#endif /* INC_TIMER_H_ */
