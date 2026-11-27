@@ -69,10 +69,12 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+uint8_t temp = 0;
 void HAL_UART_RxCpltCallback (UART_HandleTypeDef* huart)
 {
 	if(huart->Instance == USART2)
 	{
+		HAL_UART_Transmit (& huart2 , &rx_byte , 1 , 50) ;
 		HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 		rb[head] = rx_byte;
 		head = (head + 1) & (RB_SIZE - 1);
@@ -116,6 +118,7 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   HAL_ADC_Start(&hadc1);
+  HAL_UART_Transmit_IT (&huart2, &rx_byte, 1);
   HAL_UART_Receive_IT (&huart2, &rx_byte, 1);
   HAL_TIM_Base_Start_IT(&htim2);
   setTimerTick(htim2.Init.Prescaler, htim2.Init.Period);
